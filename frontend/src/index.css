@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink-900 font-sans text-slate-200 antialiased;
+    background-image:
+      linear-gradient(180deg, #0b1220 0%, #0f1828 55%, #111a2e 100%),
+      radial-gradient(1100px 560px at 12% -12%, rgba(34, 211, 238, 0.09), transparent 62%),
+      radial-gradient(900px 480px at 100% 0%, rgba(59, 130, 246, 0.07), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* 全局细滚动条，贴合深色大屏风格 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #24324a transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #24324a;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::selection {
+    background: rgba(34, 211, 238, 0.28);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-card/80 shadow-card;
+  }
+
+  .card-hd {
+    @apply flex items-center justify-between gap-3 border-b border-line px-4 py-3;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-slate-500;
+  }
+
+  .input {
+    @apply h-9 w-full rounded-lg border border-line bg-ink-950/60 px-3 text-sm text-slate-200 outline-none transition placeholder:text-slate-600 focus:border-brand/60 focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .textarea {
+    @apply w-full rounded-lg border border-line bg-ink-950/60 px-3 py-2 text-sm text-slate-200 outline-none transition placeholder:text-slate-600 focus:border-brand/60 focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* 数字统一等宽，便于大屏对齐 */
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  .divider {
+    @apply border-t border-line;
+  }
+}

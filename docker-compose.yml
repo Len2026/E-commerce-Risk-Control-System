@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: docker.1ms.run/library/postgres:16-alpine
+    container_name: riskcontrol-postgres
+    environment:
+      POSTGRES_USER: risk
+      POSTGRES_PASSWORD: risk123
+      POSTGRES_DB: riskcontrol
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - riskcontrol_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U risk -d riskcontrol"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: docker.1ms.run/library/redis:7-alpine
+    container_name: riskcontrol-redis
+    ports:
+      # 本机 6379 已被既有 Redis 占用，compose 内的 Redis 映射到 6380
+      - "6380:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - riskcontrol_redisdata:/data
+
+volumes:
+  riskcontrol_pgdata:
+  riskcontrol_redisdata:
