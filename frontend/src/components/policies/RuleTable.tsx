@@ -38,18 +38,18 @@ export function RuleTable({
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[980px] border-collapse text-[11px]">
+    <div className="max-h-[calc(100vh-330px)] overflow-auto">
+      <table className="data-table min-w-[980px]">
         <thead>
-          <tr className="border-b border-line bg-white/[0.02] text-left text-[10px] uppercase tracking-wider text-slate-500">
-            <th className="px-4 py-2.5 font-medium">编码</th>
-            <th className="px-3 py-2.5 font-medium">名称</th>
-            <th className="px-3 py-2.5 font-medium">场景</th>
-            <th className="px-3 py-2.5 text-right font-medium">分值</th>
-            <th className="px-3 py-2.5 text-right font-medium">优先级</th>
-            <th className="px-3 py-2.5 font-medium">启停</th>
-            <th className="px-3 py-2.5 font-medium">条件摘要</th>
-            <th className="px-4 py-2.5 text-right font-medium">操作</th>
+          <tr>
+            <th className="px-4 py-2.5">编码</th>
+            <th className="px-3 py-2.5">名称</th>
+            <th className="px-3 py-2.5">场景</th>
+            <th className="px-3 py-2.5 text-right">分值</th>
+            <th className="px-3 py-2.5 text-right">优先级</th>
+            <th className="px-3 py-2.5">启停</th>
+            <th className="px-3 py-2.5">条件摘要</th>
+            <th className="px-4 py-2.5 text-right">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -103,6 +103,7 @@ export function RuleTable({
                     onClick={() => onEdit(rule)}
                     className="rounded p-1.5 text-slate-500 transition hover:bg-brand/10 hover:text-brand disabled:opacity-30"
                     title={canWrite ? '编辑规则' : '只读角色不可编辑'}
+                    aria-label={`编辑规则 ${rule.code}`}
                   >
                     <IconEdit className="h-3.5 w-3.5" />
                   </button>
@@ -112,6 +113,7 @@ export function RuleTable({
                     onClick={() => onDelete(rule)}
                     className="rounded p-1.5 text-slate-500 transition hover:bg-danger/10 hover:text-rose-300 disabled:opacity-30"
                     title={canWrite ? '删除规则' : '只读角色不可删除'}
+                    aria-label={`删除规则 ${rule.code}`}
                   >
                     <IconTrash className="h-3.5 w-3.5" />
                   </button>

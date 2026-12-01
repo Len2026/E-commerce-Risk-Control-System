@@ -49,17 +49,17 @@ export function TrendChart({ trend }: { trend: TrendPoint[] }) {
         type: 'category',
         boundaryGap: false,
         data: points.map((p) => fmtAxisTime(p.time)),
-        axisLine: { lineStyle: { color: 'rgba(148,163,184,0.2)' } },
+        axisLine: { lineStyle: { color: 'rgba(148,163,184,0.18)' } },
         axisTick: { show: false },
-        axisLabel: { color: '#64748b', fontSize: 10, hideOverlap: true },
+        axisLabel: { color: '#64748b', fontSize: 11, hideOverlap: true },
       },
       yAxis: {
         type: 'value',
         max: 100,
         min: 0,
         splitNumber: 4,
-        axisLabel: { color: '#64748b', fontSize: 10, formatter: '{value}%' },
-        splitLine: { lineStyle: { color: 'rgba(148,163,184,0.08)' } },
+        axisLabel: { color: '#64748b', fontSize: 11, formatter: '{value}%' },
+        splitLine: { lineStyle: { color: 'rgba(148,163,184,0.1)', type: 'dashed' } },
       },
       series: [
         {
@@ -68,7 +68,23 @@ export function TrendChart({ trend }: { trend: TrendPoint[] }) {
           smooth: true,
           symbol: 'none',
           data: cumulative,
-          lineStyle: { width: 2, color: '#22d3ee', shadowBlur: 12, shadowColor: 'rgba(34,211,238,0.5)' },
+          lineStyle: {
+            width: 2,
+            // 横向渐变描边：品牌青 → 对比紫，避免大面积纯色
+            color: {
+              type: 'linear',
+              x: 0,
+              y: 0,
+              x2: 1,
+              y2: 0,
+              colorStops: [
+                { offset: 0, color: '#22d3ee' },
+                { offset: 1, color: '#a78bfa' },
+              ],
+            },
+            shadowBlur: 12,
+            shadowColor: 'rgba(34,211,238,0.35)',
+          },
           itemStyle: { color: '#22d3ee' },
           areaStyle: {
             color: {
@@ -78,7 +94,7 @@ export function TrendChart({ trend }: { trend: TrendPoint[] }) {
               x2: 0,
               y2: 1,
               colorStops: [
-                { offset: 0, color: 'rgba(34,211,238,0.28)' },
+                { offset: 0, color: 'rgba(34,211,238,0.22)' },
                 { offset: 1, color: 'rgba(34,211,238,0.01)' },
               ],
             },

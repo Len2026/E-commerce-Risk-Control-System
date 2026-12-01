@@ -89,15 +89,15 @@ export function AuditPage() {
       ) : items.length === 0 ? (
         <EmptyState title="暂无审计记录" hint="调整筛选条件，或等待系统产生新的操作日志" />
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] border-collapse text-[11px]">
+        <div className="max-h-[calc(100vh-330px)] overflow-auto">
+          <table className="data-table min-w-[900px]">
             <thead>
-              <tr className="border-b border-line bg-white/[0.02] text-left text-[10px] uppercase tracking-wider text-slate-500">
-                <th className="w-14 px-4 py-2.5 font-medium">ID</th>
-                <th className="px-3 py-2.5 font-medium">操作人</th>
-                <th className="px-3 py-2.5 font-medium">动作</th>
-                <th className="px-3 py-2.5 font-medium">目标</th>
-                <th className="px-3 py-2.5 font-medium">时间</th>
+              <tr>
+                <th className="w-14 px-4 py-2.5">ID</th>
+                <th className="px-3 py-2.5">操作人</th>
+                <th className="px-3 py-2.5">动作</th>
+                <th className="px-3 py-2.5">目标</th>
+                <th className="px-3 py-2.5">时间</th>
                 <th className="w-10 px-4 py-2.5" />
               </tr>
             </thead>

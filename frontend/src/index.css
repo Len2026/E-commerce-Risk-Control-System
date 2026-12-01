@@ -9,14 +9,15 @@
 
   body {
     @apply bg-ink-900 font-sans text-slate-200 antialiased;
+    background-color: #080d18;
     background-image:
-      linear-gradient(180deg, #0b1220 0%, #0f1828 55%, #111a2e 100%),
-      radial-gradient(1100px 560px at 12% -12%, rgba(34, 211, 238, 0.09), transparent 62%),
-      radial-gradient(900px 480px at 100% 0%, rgba(59, 130, 246, 0.07), transparent 55%);
+      linear-gradient(180deg, #080d18 0%, #0b1220 48%, #0e1626 100%),
+      radial-gradient(1200px 620px at 8% -12%, rgba(34, 211, 238, 0.08), transparent 60%),
+      radial-gradient(900px 520px at 100% 0%, rgba(59, 130, 246, 0.06), transparent 55%);
     background-attachment: fixed;
   }
 
-  /* 全局细滚动条，贴合深色大屏风格 */
+  /* 全局细滚动条，贴合深色指挥中心气质 */
   * {
     scrollbar-width: thin;
     scrollbar-color: #24324a transparent;
@@ -29,33 +30,63 @@
     background: #24324a;
     border-radius: 999px;
   }
+  *::-webkit-scrollbar-thumb:hover {
+    background: #33445f;
+  }
   *::-webkit-scrollbar-track {
     background: transparent;
   }
   ::selection {
     background: rgba(34, 211, 238, 0.28);
   }
+
+  /* 键盘聚焦统一描边，鼠标点击不触发 */
+  :where(a, button, [role='button'], [tabindex], input, select, textarea):focus-visible {
+    outline: 2px solid rgba(34, 211, 238, 0.65);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
 }
 
 @layer components {
+  /* ---------- 卡片：双层描边 + 顶部内高光 + 柔和外投影 ---------- */
   .card {
-    @apply rounded-xl border border-line bg-card/80 shadow-card;
+    @apply relative rounded-xl border border-line bg-card/80 shadow-card;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0) 38%);
+  }
+
+  .card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-4 top-0 h-px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
   }
 
   .card-hd {
     @apply flex items-center justify-between gap-3 border-b border-line px-4 py-3;
   }
 
+  /* 兼容 KPI 与登录页使用的主面板类：与 card 同源、阴影略强 */
+  .panel {
+    @apply relative rounded-xl border border-line bg-card/80 shadow-panel backdrop-blur-[2px];
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 40%);
+  }
+
+  .panel::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-4 top-0 h-px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  }
+
   .label {
-    @apply mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-slate-500;
+    @apply mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500;
   }
 
   .input {
-    @apply h-9 w-full rounded-lg border border-line bg-ink-950/60 px-3 text-sm text-slate-200 outline-none transition placeholder:text-slate-600 focus:border-brand/60 focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply h-9 w-full rounded-lg border border-line bg-ink-950/70 px-3 text-[13px] text-slate-200 outline-none transition placeholder:text-slate-600 hover:border-slate-500/30 focus:border-brand/60 focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .textarea {
-    @apply w-full rounded-lg border border-line bg-ink-950/60 px-3 py-2 text-sm text-slate-200 outline-none transition placeholder:text-slate-600 focus:border-brand/60 focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply w-full rounded-lg border border-line bg-ink-950/70 px-3 py-2 text-[13px] text-slate-200 outline-none transition placeholder:text-slate-600 hover:border-slate-500/30 focus:border-brand/60 focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   /* 数字统一等宽，便于大屏对齐 */
@@ -66,5 +97,111 @@
 
   .divider {
     @apply border-t border-line;
+  }
+
+  /* 主内容区极淡点阵网格 */
+  .dot-grid {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: -1px -1px;
+  }
+
+  /* ---------- 数据表格：表头 sticky + 行 hover ---------- */
+  .data-table {
+    @apply w-full border-collapse text-[11px];
+  }
+
+  .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    @apply text-left text-[10px] uppercase tracking-[0.12em] text-slate-500;
+  }
+
+  .data-table tbody td {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.06);
+  }
+
+  .data-table tbody tr {
+    transition: background-color 0.18s ease;
+  }
+
+  .data-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  /* ---------- 骨架微光 ---------- */
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-white/[0.06];
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  /* ---------- 登录页玻璃卡片 ---------- */
+  .glass-card {
+    @apply relative rounded-2xl border border-white/[0.09] bg-white/[0.035] shadow-panel backdrop-blur-xl;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 42%, rgba(255, 255, 255, 0.02));
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-8 top-0 h-px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  }
+
+  /* ---------- 品牌区缓慢旋转扫描环 ---------- */
+  .brand-orb::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 14px;
+    padding: 1.5px;
+    background: conic-gradient(
+      from 0deg,
+      rgba(34, 211, 238, 0) 0deg,
+      rgba(34, 211, 238, 0) 240deg,
+      rgba(34, 211, 238, 0.85) 330deg,
+      rgba(34, 211, 238, 0) 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: scan 12s linear infinite;
+    pointer-events: none;
+  }
+
+  /* 雷达扫描扇形 */
+  .radar-sweep {
+    background: conic-gradient(
+      from 0deg,
+      rgba(34, 211, 238, 0) 0deg,
+      rgba(34, 211, 238, 0) 248deg,
+      rgba(34, 211, 238, 0.06) 300deg,
+      rgba(34, 211, 238, 0.26) 352deg,
+      rgba(34, 211, 238, 0) 360deg
+    );
+  }
+}
+
+/* 尊重系统减弱动效偏好：关闭所有 CSS 动画与过渡 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

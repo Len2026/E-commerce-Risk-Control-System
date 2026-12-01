@@ -4,7 +4,7 @@ import { fmtInt } from '../../lib/format'
 import { Chart } from '../ui/Chart'
 import { EmptyState } from '../ui/States'
 
-const RISK_COLORS = { low: '#10b981', medium: '#f59e0b', high: '#ef4444' }
+const RISK_COLORS = { low: '#2dd4bf', medium: '#f59e0b', high: '#fb7185' }
 const RISK_LABELS = { low: '低风险', medium: '中风险', high: '高风险' }
 
 /** 风险等级环形图，中心展示事件总数 */
@@ -31,8 +31,10 @@ export function RiskDonut({
         bottom: 0,
         itemWidth: 8,
         itemHeight: 8,
+        itemGap: 16,
         icon: 'circle',
         textStyle: { color: '#94a3b8', fontSize: 11 },
+        inactiveColor: '#475569',
       },
       series: [
         {
@@ -40,10 +42,13 @@ export function RiskDonut({
           radius: ['58%', '80%'],
           center: ['50%', '44%'],
           avoidLabelOverlap: true,
-          itemStyle: { borderColor: '#131c2e', borderWidth: 3 },
+          itemStyle: { borderColor: '#0f172a', borderWidth: 3, borderRadius: 6 },
           label: { show: false },
           labelLine: { show: false },
-          emphasis: { scaleSize: 6 },
+          emphasis: {
+            scaleSize: 8,
+            itemStyle: { shadowBlur: 18, shadowColor: 'rgba(2,6,23,0.75)' },
+          },
           data: [
             { name: RISK_LABELS.low, value: low, itemStyle: { color: RISK_COLORS.low } },
             { name: RISK_LABELS.medium, value: medium, itemStyle: { color: RISK_COLORS.medium } },
@@ -63,8 +68,10 @@ export function RiskDonut({
     <div className="relative">
       <Chart option={option} height={250} />
       <div className="pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 text-center">
-        <div className="num text-2xl font-semibold text-slate-50">{fmtInt(total)}</div>
-        <div className="mt-0.5 text-[10px] text-slate-500">风险事件</div>
+        <div className="num text-[28px] font-semibold leading-none tracking-tight text-slate-50">
+          {fmtInt(total)}
+        </div>
+        <div className="mt-1 text-[10px] uppercase tracking-[0.14em] text-slate-500">风险事件</div>
       </div>
     </div>
   )

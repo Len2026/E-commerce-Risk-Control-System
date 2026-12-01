@@ -30,7 +30,16 @@ export function Chart({ option, height = 260, className, loading = false, onClic
   }, [])
 
   useEffect(() => {
-    chartRef.current?.setOption(option, true)
+    const chart = chartRef.current
+    if (!chart) return
+    // 尊重系统减弱动效偏好：同步关闭 ECharts 动画
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const applyOption = () => {
+      chart.setOption({ ...option, animation: !motionQuery.matches }, true)
+    }
+    applyOption()
+    motionQuery.addEventListener('change', applyOption)
+    return () => motionQuery.removeEventListener('change', applyOption)
   }, [option])
 
   useEffect(() => {

@@ -78,13 +78,13 @@ export function joinValues(values?: string[] | null): string {
 export function riskMeta(level?: string | null): { label: string; tone: Tone; color: string } {
   const raw = String(level ?? '').toLowerCase()
   if (raw.includes('high') || raw.includes('高')) {
-    return { label: '高风险', tone: 'red', color: '#ef4444' }
+    return { label: '高风险', tone: 'red', color: '#fb7185' }
   }
   if (raw.includes('medium') || raw.includes('mid') || raw.includes('中')) {
     return { label: '中风险', tone: 'orange', color: '#f59e0b' }
   }
   if (raw.includes('low') || raw.includes('低')) {
-    return { label: '低风险', tone: 'green', color: '#10b981' }
+    return { label: '低风险', tone: 'green', color: '#2dd4bf' }
   }
   return { label: level ? String(level) : '未知', tone: 'slate', color: '#64748b' }
 }
@@ -97,13 +97,13 @@ export function decisionMeta(decision?: string | null): {
 } {
   const raw = String(decision ?? '').toLowerCase()
   if (raw.startsWith('pass') || raw.includes('放行') || raw.includes('通过')) {
-    return { label: 'Pass 放行', tone: 'green', color: '#10b981' }
+    return { label: 'Pass 放行', tone: 'green', color: '#2dd4bf' }
   }
   if (raw.startsWith('review') || raw.includes('审核')) {
     return { label: 'Review 审核', tone: 'orange', color: '#f59e0b' }
   }
   if (raw.startsWith('reject') || raw.includes('拦截')) {
-    return { label: 'Reject 拦截', tone: 'red', color: '#ef4444' }
+    return { label: 'Reject 拦截', tone: 'red', color: '#fb7185' }
   }
   return { label: decision || '未知', tone: 'slate', color: '#64748b' }
 }

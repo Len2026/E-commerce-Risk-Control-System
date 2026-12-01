@@ -13,8 +13,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-brand text-slate-950 hover:bg-cyan-300 shadow-[0_0_22px_-8px_rgba(34,211,238,0.8)]',
-  secondary: 'border border-line bg-ink-800/80 text-slate-200 hover:bg-ink-800 hover:text-white',
+    'bg-gradient-to-b from-brand to-cyan-400 text-slate-950 shadow-[0_0_22px_-8px_rgba(34,211,238,0.8)] hover:from-cyan-300 hover:to-cyan-400',
+  secondary:
+    'border border-line bg-ink-800/80 text-slate-200 hover:border-line-strong hover:bg-ink-800 hover:text-white',
   ghost: 'text-slate-400 hover:bg-white/5 hover:text-slate-100',
   danger: 'bg-danger/90 text-white hover:bg-danger',
   outline: 'border border-brand/40 text-brand hover:bg-brand/10',
@@ -42,7 +43,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex select-none items-center justify-center rounded-lg font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex select-none items-center justify-center rounded-lg font-medium transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
         variants[variant],
         sizes[size],
         className,

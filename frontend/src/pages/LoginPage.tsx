@@ -51,7 +51,7 @@ export function LoginPage() {
 
   return (
     <div className="relative flex min-h-screen bg-ink-950">
-      {/* 背景装饰：纯 CSS 网格与光晕，无外部图片 */}
+      {/* 背景装饰：纯 CSS 网格、光晕与雷达扫描，无外部图片 */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-brand/10 blur-[120px]" />
         <div className="absolute -right-32 -top-24 h-[420px] w-[420px] rounded-full bg-blue-500/10 blur-[110px]" />
@@ -64,6 +64,34 @@ export function LoginPage() {
             maskImage: 'radial-gradient(ellipse at 35% 40%, black 20%, transparent 70%)',
           }}
         />
+        {/* 雷达：同心圆 + 网格 + 旋转扫描扇形，暗示实时侦测 */}
+        <div className="absolute left-[4%] top-1/2 hidden h-[480px] w-[480px] -translate-y-1/2 opacity-70 lg:block xl:left-[7%]">
+          {/* 雷达网格：极细经纬线，边缘渐隐 */}
+          <div
+            className="absolute inset-6 rounded-full opacity-50"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(34,211,238,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.1) 1px, transparent 1px)',
+              backgroundSize: '40px 40px',
+              maskImage: 'radial-gradient(circle at center, black 18%, transparent 72%)',
+            }}
+          />
+          <div className="absolute inset-0 rounded-full border border-brand/[0.12]" />
+          <div className="absolute inset-12 rounded-full border border-brand/[0.1]" />
+          <div className="absolute inset-24 rounded-full border border-brand/[0.08]" />
+          <div className="absolute inset-36 rounded-full border border-dashed border-brand/[0.12]" />
+          {/* 细扫描楔形：径向遮罩只保留环带，避免大面积色块压住文案 */}
+          <div
+            className="absolute inset-0 animate-scan rounded-full"
+            style={{
+              background:
+                'conic-gradient(from 0deg, rgba(34,211,238,0) 0deg, rgba(34,211,238,0.16) 26deg, rgba(34,211,238,0.03) 60deg, rgba(34,211,238,0) 64deg)',
+              maskImage:
+                'radial-gradient(circle at center, transparent 10%, black 36%, black 88%, transparent 100%)',
+            }}
+          />
+          <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand shadow-glow" />
+        </div>
       </div>
 
       <div className="relative z-10 grid w-full lg:grid-cols-[1.15fr_1fr]">
@@ -84,7 +112,7 @@ export function LoginPage() {
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />
               实时决策 · 毫秒级拦截
             </p>
-            <h1 className="text-[40px] font-semibold leading-[1.25] text-slate-50">
+            <h1 className="text-[40px] font-semibold leading-[1.22] tracking-tight text-slate-50">
               把每一次交易风险
               <br />
               拦在发生之前
@@ -121,7 +149,7 @@ export function LoginPage() {
 
         {/* 右侧登录表单 */}
         <section className="flex items-center justify-center px-5 py-10 sm:px-10">
-          <div className="w-full max-w-[400px]">
+          <div className="glass-card animate-fade-up w-full max-w-[400px] p-6 sm:p-7">
             <div className="mb-7 flex items-center gap-2.5 lg:hidden">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
                 <IconShield className="h-5 w-5" />
@@ -132,8 +160,8 @@ export function LoginPage() {
               </div>
             </div>
 
-            <h2 className="text-2xl font-semibold text-slate-50">登录控制台</h2>
-            <p className="mt-1.5 text-xs text-slate-500">使用风控平台账号登录，系统将按角色授予访问权限。</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-50">登录控制台</h2>
+            <p className="mt-1.5 text-xs text-slate-400">使用风控平台账号登录，系统将按角色授予访问权限。</p>
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-4">
               <div>
@@ -186,12 +214,12 @@ export function LoginPage() {
                     key={account.username}
                     type="button"
                     onClick={() => fillDemo(account)}
-                    className="flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-2 text-left transition hover:border-line hover:bg-white/[0.04]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-lg border border-transparent px-2.5 py-2 text-left transition hover:border-brand/30 hover:bg-brand/[0.06]"
                   >
-                    <span className="font-mono text-xs text-slate-300">
+                    <span className="font-mono text-xs text-slate-300 group-hover:text-slate-100">
                       {account.username} <span className="text-slate-600">/</span> {account.password}
                     </span>
-                    <span className="text-[10px] text-slate-500">{account.role}</span>
+                    <span className="text-[10px] text-slate-500 group-hover:text-brand">{account.role}</span>
                   </button>
                 ))}
               </div>

@@ -134,17 +134,17 @@ export function ListPanel({ canWrite }: { canWrite: boolean }) {
       ) : items.length === 0 ? (
         <EmptyState title="暂无名单数据" hint="调整维度、类型或关键词后重试，或新增 / 批量导入名单" />
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-[11px]">
+        <div className="max-h-[calc(100vh-330px)] overflow-auto">
+          <table className="data-table min-w-[860px]">
             <thead>
-              <tr className="border-b border-line bg-white/[0.02] text-left text-[10px] uppercase tracking-wider text-slate-500">
-                <th className="px-4 py-2.5 font-medium">维度</th>
-                <th className="px-3 py-2.5 font-medium">名单值</th>
-                <th className="px-3 py-2.5 font-medium">类型</th>
-                <th className="px-3 py-2.5 font-medium">原因</th>
-                <th className="px-3 py-2.5 font-medium">过期时间</th>
-                <th className="px-3 py-2.5 font-medium">创建时间</th>
-                <th className="px-4 py-2.5 text-right font-medium">操作</th>
+              <tr>
+                <th className="px-4 py-2.5">维度</th>
+                <th className="px-3 py-2.5">名单值</th>
+                <th className="px-3 py-2.5">类型</th>
+                <th className="px-3 py-2.5">原因</th>
+                <th className="px-3 py-2.5">过期时间</th>
+                <th className="px-3 py-2.5">创建时间</th>
+                <th className="px-4 py-2.5 text-right">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -181,6 +181,7 @@ export function ListPanel({ canWrite }: { canWrite: boolean }) {
                             setEntryModalOpen(true)
                           }}
                           title={canWrite ? '编辑' : '只读角色不可编辑'}
+                          aria-label={`编辑名单 ${entry.value}`}
                         >
                           <IconEdit className="h-3.5 w-3.5" />
                         </button>
@@ -190,6 +191,7 @@ export function ListPanel({ canWrite }: { canWrite: boolean }) {
                           disabled={!canWrite}
                           onClick={() => setDeleting(entry)}
                           title={canWrite ? '删除' : '只读角色不可删除'}
+                          aria-label={`删除名单 ${entry.value}`}
                         >
                           <IconTrash className="h-3.5 w-3.5" />
                         </button>

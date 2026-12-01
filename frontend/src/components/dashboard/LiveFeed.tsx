@@ -27,10 +27,16 @@ export function LiveFeed({
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand shadow-glow" />
-          <h3 className="text-[13px] font-semibold text-slate-200">实时事件流</h3>
-          <span className="num text-[10px] text-slate-600">最近 {events.length} 条</span>
+        <div className="flex items-center gap-2.5">
+          {/* 实时脉冲状态点 */}
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="absolute inset-0 animate-ping rounded-full bg-brand/60" />
+            <span className="relative h-2 w-2 rounded-full bg-brand shadow-glow" />
+          </span>
+          <div className="leading-tight">
+            <h3 className="text-[13px] font-semibold tracking-tight text-slate-200">实时事件流</h3>
+            <p className="num text-[10px] tracking-wide text-slate-600">最近 {events.length} 条</p>
+          </div>
         </div>
         <Badge tone={meta.tone} dot>
           <span className={cn(meta.pulse && 'animate-pulse')}>{meta.label}</span>
@@ -46,7 +52,7 @@ export function LiveFeed({
       ) : (
         <div className="h-[366px] overflow-y-auto">
           <ul className="divide-y divide-white/[0.04]">
-            {events.map((event) => {
+            {events.map((event, index) => {
               const decision = decisionMeta(event.decision)
               const risk = riskMeta(event.risk_level)
               const isNew = newIds.has(event.event_id)
@@ -54,16 +60,16 @@ export function LiveFeed({
                 <li
                   key={event.event_id}
                   className={cn(
-                    'group relative flex items-center gap-3 px-4 py-2.5 transition hover:bg-white/[0.025]',
-                    isNew && 'animate-fade-up',
+                    'group relative flex animate-stagger items-center gap-3 px-4 py-2.5 transition-colors hover:bg-white/[0.03]',
+                    isNew && 'bg-white/[0.02]',
                   )}
-                  style={{ borderLeft: `2px solid ${decision.color}55` }}
+                  style={{
+                    borderLeft: `2px solid ${decision.color}66`,
+                    animationDelay: `${Math.min(index, 8) * 40}ms`,
+                  }}
                 >
                   <span
-                    className={cn(
-                      'h-1.5 w-1.5 shrink-0 rounded-full',
-                      isNew && 'animate-pulse-dot',
-                    )}
+                    className={cn('h-1.5 w-1.5 shrink-0 rounded-full', isNew && 'animate-pulse-dot')}
                     style={{ backgroundColor: decision.color }}
                   />
                   <div className="min-w-0 flex-1">
@@ -71,13 +77,15 @@ export function LiveFeed({
                       <span className="text-[12px] font-medium text-slate-200">
                         {sceneLabel(event.event_type)}
                       </span>
-                      <span className="num font-mono text-[10px] text-slate-600">
+                      <span className="num truncate font-mono text-[10px] text-slate-600">
                         {shortId(event.user_id, 12)}
                       </span>
                     </div>
                     <div className="mt-0.5 flex items-center gap-2 text-[10px] text-slate-600">
-                      <span className="num">评分 {Math.round(event.score ?? 0)}</span>
-                      <span>·</span>
+                      <span className="num" style={{ color: risk.color }}>
+                        评分 {Math.round(event.score ?? 0)}
+                      </span>
+                      <span className="text-slate-700">·</span>
                       <span className="num">事件 {shortId(event.event_id, 8)}</span>
                     </div>
                   </div>
