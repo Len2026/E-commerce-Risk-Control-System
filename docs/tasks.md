@@ -3,7 +3,7 @@
 - [x] Task 1: 项目脚手架与基础设施
   - [x] SubTask 1.1: 创建 `backend/` 目录结构（`app/{core,models,schemas,services,api,seed}`）、`requirements.txt`、`.env.example`（`DATABASE_URL`、`REDIS_URL`、`JWT_SECRET`、`JWT_EXPIRE_MINUTES`）
   - [x] SubTask 1.2: 编写 `docker-compose.yml` 提供 PostgreSQL 16（5432）与 Redis 7（6379），启动后验证 `pg_isready` 与 `redis-cli ping` 均通过；若 Docker 不可用则暂停并提示用户启动 Docker Desktop 或安装本机 PostgreSQL
-  - [x] SubTask 1.3: 创建 `frontend/`（Vite + React + TypeScript）、接入 Tailwind、React Router、TanStack Query、ECharts，配置 `/api` 代理到 `http://127.0.0.1:8000`
+  - [x] SubTask 1.3: 创建 `frontend/`（Vite + React + TypeScript）、接入 Tailwind、React Router、TanStack Query、ECharts，配置 `/api` 代理到 `http://127.0.0.1:8001`
   - [x] SubTask 1.4: 编写 `README.md` 启动步骤（依赖、数据库、后端、前端、演示账号）
 
 - [x] Task 2: 数据模型与种子数据

@@ -378,7 +378,7 @@ SIMULATOR_TEMPLATES: list[dict[str, Any]] = [
     {
         "id": "refund-fraud",
         "name": "恶意退款欺诈",
-        "description": "同手机号/地址近 24h 存在 1 笔支付与 2 笔未收到货退款，当前再次大额退款，预期人工复核（Review）。",
+        "description": "同手机号/地址近 24h 存在 1 笔支付与 2 笔未收到货退款，当前再次大额退款，预期人工复核（Review）。退款率特征按 1.0 封顶。",
         "event": {
             "event_id": "tpl_refund_cur",
             "event_type": "after_sale_apply",

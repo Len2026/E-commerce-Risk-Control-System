@@ -32,7 +32,7 @@
 ## 技术方案要点
 - 后端：FastAPI + SQLAlchemy 2.x（同步或 async 统一一种）+ Pydantic v2 + Alembic（或启动时 `create_all` + 幂等 seed）；JWT 会话，密码 bcrypt。
 - 规则条件采用**结构化条件树**（非字符串 eval）：`{"logic":"AND","children":[{"field":"device_order_1h","op":">=","value":5}]}`，避免代码注入并便于前端树状构建器编辑。
-- 特征窗口：Redis ZSET（member=event_id，score=毫秒时间戳），读时 `ZREMRANGEBYSCORE` 清理过期再 `ZCARD`；退款率 = 退款事件数 / 支付成功订单数两个窗口比值。
+- 特征窗口：Redis ZSET（member=event_id，score=毫秒时间戳），读时 `ZREMRANGEBYSCORE` 清理过期再 `ZCARD`；退款率 = 退款事件数 / 支付成功订单数两个窗口比值，比值统一封顶 `1.0`（同一订单可产生多次退款事件，封顶后表示「每笔支付至少对应一次退款」）。
 - 实时推送：后端提供 SSE `/api/dashboard/stream`，大盘订阅刷新指标与事件滚屏。
 - 前端：React Router + TanStack Query + ECharts（趋势/环形/排行）+ ECharts graph（关联图谱）+ Tailwind CSS。
 
@@ -176,6 +176,14 @@
 ## 演示场景（验收必须完成其一，建议两个都做）
 1. 羊毛党批量领券：同设备 3 个新账号 + 同代理 IP 在 10 分钟内领券 → 触发设备聚集与频率规则 → `Reject` 并生成案件 → 审核员拦截并拉黑设备。
 2. 恶意退款欺诈：同收货地址 3 个账号、24 小时内多次「未收到货」退款 → `Review` 案件 → 审核员查看图谱与退款率特征 → 驳回退款并拉黑用户。
+
+## 一期实现范围
+
+- 决策能力仅实现规则引擎：名单快速过滤 → 结构化规则条件匹配 → 分值累加 → 阈值仲裁。
+- 决策动作固定为三档：`Pass`（0~59）、`Review`（60~79）、`Reject`（80~100）。
+- `model_score` 为模型分预留字段，一期恒为 `0`，不参与计分与仲裁。
+- PRD 中的 `Challenge`（二次验证/挑战）属于后续迭代，本期不实现，也不以占位逻辑伪造。
+- 机器学习模型训练、在线推理与模型管理均不在本期范围。
 
 ## 非目标
 - 不实现真实电商订单/支付系统，`orders` 表仅为处置联动演示。

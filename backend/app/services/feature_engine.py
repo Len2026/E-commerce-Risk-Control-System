@@ -128,9 +128,10 @@ def compute_features(db: Session, redis_conn, prefix: str, event: dict) -> dict:
         return _window_count(redis_conn, _key(prefix, name), now_ms, window)
 
     # 手机号退款率：24h 退款数 / 24h 支付数，分母为 0 时记 0
+    # 口径：同一订单可能产生多次退款事件，比值可能大于 1；统一封顶 1.0，表示「每笔支付至少对应一次退款」
     refund_of_phone = count(f"phone:refund:{phone}", WINDOW_24H)
     pay_of_phone = count(f"phone:pay:{phone}", WINDOW_24H)
-    refund_rate = round(refund_of_phone / pay_of_phone, 2) if pay_of_phone else 0.0
+    refund_rate = round(min(1.0, refund_of_phone / pay_of_phone), 2) if pay_of_phone else 0.0
 
     # 用户账号年龄：最早事件距今的整天数，无历史记 0
     first_ts = redis_conn.get(_key(prefix, f"user:first:{user_id}"))
