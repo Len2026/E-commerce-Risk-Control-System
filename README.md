@@ -53,6 +53,8 @@ Copy-Item .env.example .env   # 首次执行；已有 .env 则跳过
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
 
+> **首次运行必须先执行 `Copy-Item .env.example .env`，并把 `JWT_SECRET` 改成自己的强随机字符串、把 `DATABASE_URL` 中的数据库密码改成自己的值。** `DATABASE_URL` 与 `JWT_SECRET` 均为必填项：未创建 `.env` 或仍保留示例占位密钥时，后端会直接报错退出，不会以不安全默认值启动。
+
 > 本机 `8000` 端口可能被代理软件（如 verge-mihomo）占用导致 `WinError 10013`，因此默认使用 `8001`；前端 `vite.config.ts` 的代理目标已同步为 `8001`。若你的 `8000` 可用，可同时修改两处端口。
 
 启动时自动建表并幂等写入种子数据（账号、12 条规则、名单、演示订单、历史事件），并启动后台事件模拟器。
